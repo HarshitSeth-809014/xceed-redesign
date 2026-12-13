@@ -175,6 +175,8 @@ function renderTabs() {
   $('#tabs').innerHTML = TABS.filter(t => !t.more).map(btn).join('') +
     `<div class="popover-wrap"><button class="tab ${moreActive ? 'active' : ''}" data-pop="morePanel" aria-haspopup="true" aria-expanded="false">${icon('more')}More</button>
      <div class="popover menu" id="morePanel" hidden>${TABS.filter(t => t.more).map(btn).join('')}</div></div>`;
+  // On phones the tab row scrolls sideways: keep the selected tab in view.
+  if (matchMedia('(max-width:700px)').matches) $('.tab.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 
 function fileKind(name) { const e = name.split('.').pop().toLowerCase(); return e.startsWith('ppt') ? ['PPT', ''] : e === 'pdf' ? ['PDF', 'pdf'] : ['DOC', 'doc']; }
