@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FE class · LMS</title>
+<!-- Apply saved theme before first paint to avoid a flash -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lms-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- Compact class header -->
+  <header class="hero">
+    <div class="hero-row">
+      <div class="hero-title">
+        <h1 id="className"></h1>
+        <ul class="meta" id="classMeta" aria-label="Class details"></ul>
+      </div>
+      <div class="hero-tools">
+        <div class="popover-wrap">
+          <button class="icon-btn" data-pop="bellPanel" aria-label="Notifications" aria-expanded="false">
+            <i data-icon="bell"></i><span class="badge-dot" id="bellBadge" hidden></span>
+          </button>
+          <div class="popover notif" id="bellPanel" hidden></div>
+        </div>
+        <button class="icon-btn" id="themeBtn"></button>
+      </div>
+    </div>
+
+    <div class="hero-row hero-bottom">
+      <div class="hero-actions">
+        <button class="pill-btn" data-demo="People list"><i data-icon="users"></i>People <span class="count" id="memberCount"></span></button>
+        <button class="pill-btn" data-demo="Leaderboard"><i data-icon="trophy"></i>Leaderboard</button>
+        <button class="pill-btn" data-demo="Learn with Tuffy"><i data-icon="sparkles"></i>Learn with Tuffy</button>
+      </div>
+      <section class="due" aria-labelledby="dueTitle">
+        <div class="due-head">
+          <h2 id="dueTitle">Due this week <span class="count" id="dueCount">0</span></h2>
+          <button class="link-btn" id="viewAllDue" data-act="view-all">View all</button>
+        </div>
+        <div class="slider">
+          <button class="slide-btn prev" data-slide="-1" aria-label="Previous deadlines" hidden><i data-icon="chevron"></i></button>
+          <div class="due-list" id="dueList" tabindex="0" aria-label="Upcoming deadlines"></div>
+          <button class="slide-btn next" data-slide="1" aria-label="Next deadlines" hidden><i data-icon="chevron"></i></button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- Attendance (filled by script.js from DATA.attendance) -->
+  <section class="card attendance" id="attendance" aria-labelledby="attTitle"></section>
+
+  <!-- Class navigation (rendered from the TABS list) -->
+  <nav class="card tabs" id="tabs" aria-label="Class sections"></nav>
+
+  <div class="layout">
+    <main class="feed-col">
+      <label class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="search" placeholder="Search this class…" aria-label="Search this class">
+      </label>
+      <div id="panel" aria-live="polite"></div>
+    </main>
+    <aside class="side" id="side" aria-label="Upcoming"></aside>
+  </div>
+</div>
+
+<dialog id="dueDialog" aria-labelledby="dlgTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
